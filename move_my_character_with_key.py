@@ -36,7 +36,6 @@ def handle_events():
                 dir_y -= 1
             elif event.key == SDLK_DOWN:
                 dir_y += 1
-    pass
 
 
 while running:
@@ -47,6 +46,8 @@ while running:
     handle_events()
     x += dir_x * 5
     y += dir_y * 5
+    x = max(30, min(x, 770))
+    y = max(30, min(y, 570))
     frame = (frame + 1) % 8
     delay(0.05)
 close_canvas()
