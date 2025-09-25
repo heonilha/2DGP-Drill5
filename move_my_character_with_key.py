@@ -5,28 +5,37 @@ background=load_image('TUK_GROUND.png')
 character=load_image('animation_sheet.png')
 
 running = True
-dir=0
+dir_x = 0
+dir_y=0
 frame=0
-x,y=400,90
+x,y=400,300
 
 def handle_events():
-    global running, dir
+    global running, dir_x, dir_y
     events = get_events()
     for event in events:
         if event.type == SDL_QUIT:
             running = False
         elif event.type == SDL_KEYDOWN:
             if event.key == SDLK_RIGHT:
-                dir += 1
+                dir_x += 1
             elif event.key == SDLK_LEFT:
-                dir -= 1
+                dir_x -= 1
+            elif event.key == SDLK_UP:
+                dir_y += 1
+            elif event.key == SDLK_DOWN:
+                dir_y -= 1
             elif event.key == SDLK_ESCAPE:
                 running = False
         elif event.type == SDL_KEYUP:
             if event.key == SDLK_RIGHT:
-                dir -= 1
+                dir_x -= 1
             elif event.key == SDLK_LEFT:
-                dir += 1
+                dir_x += 1
+            elif event.key == SDLK_UP:
+                dir_y -= 1
+            elif event.key == SDLK_DOWN:
+                dir_y += 1
     pass
 
 
@@ -36,7 +45,8 @@ while running:
     character.clip_draw(frame*100,100,100,100,x,y)
     update_canvas()
     handle_events()
-    x += dir * 5
+    x += dir_x * 5
+    y += dir_y * 5
     frame = (frame + 1) % 8
     delay(0.05)
 close_canvas()
